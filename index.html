@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="description" content="Hours, pay and holiday at Winchcombe Farm Designs. Figures as at 1 December 2026.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Work hours">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#143528">
+  <meta name="color-scheme" content="light only">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <title>Hours and holiday</title>
+  <style>
+    :root {
+      --ink: #1a241c;
+      --muted: #5c665e;
+      --bg: #f6efe4;
+      --card: #fffaf3;
+      --line: #e4d6c3;
+      --green: #143528;
+      --green-mid: #1f4d38;
+      --green-deep: #0c2419;
+      --gold: #c9a227;
+      --gold-soft: #f6e7b8;
+      --cream: #fff6d8;
+      --amber: #8a5a12;
+      --amber-bg: #f8ebd3;
+      --ok: #0f6b57;
+      --ok-bg: #e5f4ef;
+      --shadow: 0 1px 3px rgba(20, 53, 40, 0.08);
+      --radius: 16px;
+      --serif: Georgia, "Palatino Linotype", Palatino, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    html { color-scheme: light only; background: var(--bg); }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 1.08rem;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .page { max-width: 44rem; margin: 0 auto; padding: 1.15rem 0.95rem 2.4rem; }
+    h1, h2 { font-family: var(--serif); line-height: 1.15; }
+    p, li, dt, dd { overflow-wrap: anywhere; }
+    p { margin: 0 0 0.7rem; }
+    p:last-child { margin-bottom: 0; }
+
+    header.hero {
+      background: linear-gradient(165deg, var(--green-deep) 0%, var(--green) 55%, var(--green-mid) 100%);
+      color: #fffaf3;
+      padding: 1.4rem 1.15rem 1.25rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.1rem;
+      border-bottom: 6px solid var(--gold);
+    }
+    header.hero h1 {
+      font-size: clamp(1.7rem, 8vw, 2.5rem);
+      font-weight: 700;
+      margin: 0 0 0.45rem;
+    }
+    header.hero .lede { margin: 0; color: var(--gold-soft); font-size: 1.02rem; }
+
+    .lead { margin: 0 0 0.85rem; color: var(--muted); }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+      margin-bottom: 0.9rem;
+    }
+    .metric {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 0.7rem 0.75rem;
+    }
+    .metric .lbl { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.15rem; }
+    .metric .val { font-weight: 800; font-size: 1.18rem; font-variant-numeric: tabular-nums; color: var(--green-deep); }
+    .metric .detail { display: block; margin-top: 0.15rem; font-size: 0.8rem; color: var(--muted); }
+    .metric.span { grid-column: 1 / -1; }
+
+    .highlight {
+      background: var(--amber-bg);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.1rem 1.05rem 1.15rem;
+      margin-bottom: 0.9rem;
+    }
+    .highlight .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin: 0 0 0.3rem;
+    }
+    .highlight h2 { margin: 0 0 0.55rem; font-size: 1.45rem; color: var(--amber); }
+
+    section.panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.05rem 1.05rem 1.1rem;
+      margin-bottom: 0.9rem;
+    }
+    .panel-head { margin: 0 0 0.75rem; }
+    .panel-head h2 { margin: 0; font-size: 1.4rem; color: var(--green-deep); }
+    .note { color: var(--muted); font-size: 0.98rem; margin: 0 0 0.75rem; }
+
+    .facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem 0.7rem;
+    }
+    .facts div { min-width: 0; }
+    .facts.single { grid-template-columns: 1fr; }
+    .facts dt, .week-facts dt {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 650;
+      margin: 0 0 0.1rem;
+    }
+    .facts dd, .week-facts dd {
+      margin: 0;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--green-deep);
+    }
+    .facts .span, .week-facts .span { grid-column: 1 / -1; }
+    .facts .soft dd, .week-facts .soft dd { font-weight: 550; color: var(--ink); }
+
+    .week {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 0.85rem 0.9rem;
+      margin-bottom: 0.55rem;
+    }
+    .week.logged { border-left: 6px solid var(--ok); }
+    .week.leave { border-left: 6px solid var(--gold); background: var(--cream); }
+    .week.current { border-left: 6px solid var(--green); }
+    .week-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.25rem 0.7rem;
+      margin-bottom: 0.5rem;
+    }
+    .week-top h3 {
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      margin: 0;
+      color: var(--green-deep);
+    }
+    .badge {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 0.05rem 0.55rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: #efe4d4;
+      color: #5c4a2e;
+      white-space: nowrap;
+    }
+    .week.logged .badge { background: var(--ok-bg); color: var(--ok); }
+    .week.leave .badge { background: var(--gold-soft); color: var(--amber); }
+    .week.current .badge { background: var(--green); color: #fffaf3; }
+    .week-facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem 0.7rem;
+    }
+    .days {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.3rem;
+      margin: 0.15rem 0 0.1rem;
+    }
+    .days span {
+      display: block;
+      text-align: center;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.28rem 0.1rem 0.32rem;
+      min-width: 0;
+    }
+    .days .d {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .days .h {
+      display: block;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.92rem;
+      color: var(--green-deep);
+    }
+    .pending { font-weight: 650; color: var(--amber); }
+    .week-note {
+      margin: 0.55rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .log {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .log li {
+      padding: 0.75rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .log li:first-child { border-top: 0; padding-top: 0.1rem; }
+    .log .name { font-weight: 700; font-size: 1.05rem; color: var(--green-deep); }
+    .log .amt { font-weight: 800; font-variant-numeric: tabular-nums; float: right; }
+    .log .meta { display: block; color: var(--muted); font-size: 0.95rem; margin-top: 0.2rem; clear: both; }
+
+    .bh-list { list-style: none; margin: 0; padding: 0; }
+    .bh-list li {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.15rem 0.7rem;
+      padding: 0.65rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .bh-list li:first-child { border-top: 0; padding-top: 0.1rem; }
+    .bh-list .name { font-weight: 700; }
+    .bh-list .when { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--green-deep); }
+    .bh-list .meta { grid-column: 1 / -1; color: var(--muted); font-size: 0.95rem; }
+
+    .pay-card {
+      border-top: 1px solid var(--line);
+      padding: 0.75rem 0;
+    }
+    .pay-card:first-of-type { border-top: 0; padding-top: 0.1rem; }
+    .pay-card h3 { margin: 0 0 0.35rem; font-size: 1.12rem; color: var(--green-deep); }
+
+    footer { text-align: center; color: var(--muted); font-size: 0.95rem; padding: 0.5rem 0.5rem 0; }
+    footer p { margin: 0.35rem 0; }
+    .share-bar { margin: 0.8rem auto 0; }
+    .share-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 0.6rem; }
+    .share-btn, .open-browser {
+      font: inherit; font-weight: 700; font-size: 0.95rem;
+      border-radius: 999px; padding: 0.5rem 1.1rem;
+      border: 2px solid var(--green); text-decoration: none; cursor: pointer;
+    }
+    .share-btn { background: var(--green); color: #fffaf3; }
+    .open-browser { background: transparent; color: var(--green-deep); }
+    .share-btn:hover, .open-browser:hover { opacity: 0.92; }
+    .share-url { margin: 0.5rem 0 0; font-size: 0.78rem; word-break: break-all; }
+    .share-status { min-height: 1.2em; margin: 0.2rem 0 0; font-weight: 700; color: var(--ok); }
+
+    @media (max-width: 360px) {
+      .metrics, .facts, .week-facts { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <h1>Hours and holiday</h1>
+      <p class="lede">Winchcombe Farm Designs. As of Tuesday 1 December 2026.</p>
+    </header>
+
+    <div class="metrics">
+      <div class="metric">
+        <span class="lbl">Hours logged</span>
+        <span class="val">45</span>
+        <span class="detail">w/c 23 Nov 2026, the first week</span>
+      </div>
+      <div class="metric">
+        <span class="lbl">Expected gross</span>
+        <span class="val">£765.00</span>
+        <span class="detail">From hours already logged</span>
+      </div>
+      <div class="metric">
+        <span class="lbl">Holiday remaining</span>
+        <span class="val">15 days</span>
+        <span class="detail">Of 20 days’ allowance</span>
+      </div>
+      <div class="metric">
+        <span class="lbl">Holiday taken</span>
+        <span class="val">5 days</span>
+        <span class="detail">Christmas shutdown, already logged</span>
+      </div>
+    </div>
+
+    <section class="highlight">
+      <p class="eyebrow">Christmas shutdown</p>
+      <h2>Back to work Tuesday 5 January 2027</h2>
+      <p>Off from Thursday 24 December 2026 to Monday 4 January 2027. That uses 5 annual leave days, plus 3 bank holidays which do not come out of the 20-day allowance.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Job and pay</h2>
+      </div>
+      <p class="note">Known from the job offer, with a few items still to confirm from the contract or first payslip.</p>
+      <dl class="facts">
+        <div class="span">
+          <dt>Employer</dt>
+          <dd>Winchcombe Farm Designs Ltd</dd>
+        </div>
+        <div>
+          <dt>Start date</dt>
+          <dd>Monday 23 November 2026</dd>
+        </div>
+        <div>
+          <dt>Hourly rate</dt>
+          <dd>£17.00</dd>
+        </div>
+        <div class="span">
+          <dt>Working hours</dt>
+          <dd>7:30am–5pm, Monday to Friday</dd>
+        </div>
+        <div class="span soft">
+          <dt>Breaks</dt>
+          <dd>10:00–10:15, 13:00–13:30 and 15:00–15:15. Tea breaks are paid; the 30-minute lunch is unpaid.</dd>
+        </div>
+        <div>
+          <dt>Weekly paid hours</dt>
+          <dd>45.00</dd>
+        </div>
+        <div>
+          <dt>Weekly gross</dt>
+          <dd>£765.00</dd>
+        </div>
+        <div>
+          <dt>Pay frequency</dt>
+          <dd>Monthly</dd>
+        </div>
+        <div>
+          <dt>First pay</dt>
+          <dd>December 2026</dd>
+        </div>
+        <div>
+          <dt>Pay day</dt>
+          <dd>To confirm</dd>
+        </div>
+        <div>
+          <dt>Pay period pattern</dt>
+          <dd>4-4-5, to confirm</dd>
+        </div>
+        <div class="span soft">
+          <dt>How the 4-4-5 pattern is set out</dt>
+          <dd>4 weeks most months, 5 weeks every third month. November 2026 was a 5-week month, so: Dec 2026 = 4, Jan 2027 = 4, Feb 2027 = 5, Mar 2027 = 4, Apr 2027 = 4. This is still to confirm.</dd>
+        </div>
+        <div>
+          <dt>Holiday allowance</dt>
+          <dd>20 days, plus 8 bank holidays</dd>
+        </div>
+        <div>
+          <dt>Workplace pension</dt>
+          <dd>Yes, rate to confirm</dd>
+        </div>
+        <div>
+          <dt>Tax year</dt>
+          <dd>2026/27</dd>
+        </div>
+        <div class="span soft">
+          <dt>Rate note</dt>
+          <dd>Flat rate, with no overtime rate. Expected gross is hours × £17.00.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Holiday</h2>
+      </div>
+      <p class="note">The holiday year start is still to confirm (calendar year, tax year, or start-date anniversary). Bank holidays do not come out of the 20-day annual leave allowance.</p>
+      <div class="metrics">
+        <div class="metric">
+          <span class="lbl">Allowance</span>
+          <span class="val">20 days</span>
+          <span class="detail">Plus 8 bank holidays</span>
+        </div>
+        <div class="metric">
+          <span class="lbl">Taken</span>
+          <span class="val">5 days</span>
+          <span class="detail">Annual leave only</span>
+        </div>
+        <div class="metric span">
+          <span class="lbl">Remaining</span>
+          <span class="val">15 days</span>
+          <span class="detail">Of the 20-day allowance</span>
+        </div>
+      </div>
+
+      <h3 class="panel-head" style="margin-top:0.4rem"><span style="font-family:var(--serif);font-size:1.15rem;color:var(--green-deep);font-weight:700;">Holiday log</span></h3>
+      <ul class="log">
+        <li>
+          <span class="amt">5 days</span>
+          <span class="name">Christmas shutdown</span>
+          <span class="meta">Thursday 24 December 2026 to Monday 4 January 2027. Forced Christmas shutdown — off from 24 December, back to work Tuesday 5 January 2027. 5 annual leave days (24, 29, 30, 31 December and Monday 4 January) plus 3 bank holidays (25 December, 28 December and 1 January).</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Bank holidays</h2>
+      </div>
+      <p class="note">England bank holidays listed with the holiday record. The 8 that fall in a holiday year do not come out of the 20-day allowance.</p>
+      <ul class="bh-list">
+        <li>
+          <span class="name">Christmas Day</span>
+          <span class="when">Fri 25 Dec 2026</span>
+        </li>
+        <li>
+          <span class="name">Boxing Day (substitute)</span>
+          <span class="when">Mon 28 Dec 2026</span>
+          <span class="meta">Boxing Day is Saturday 26 December 2026, so the substitute day is Monday 28 December.</span>
+        </li>
+        <li>
+          <span class="name">New Year’s Day</span>
+          <span class="when">Fri 1 Jan 2027</span>
+        </li>
+        <li>
+          <span class="name">Good Friday</span>
+          <span class="when">Fri 26 Mar 2027</span>
+        </li>
+        <li>
+          <span class="name">Easter Monday</span>
+          <span class="when">Mon 29 Mar 2027</span>
+        </li>
+        <li>
+          <span class="name">Early May bank holiday</span>
+          <span class="when">Mon 3 May 2027</span>
+        </li>
+        <li>
+          <span class="name">Spring bank holiday</span>
+          <span class="when">Mon 31 May 2027</span>
+        </li>
+        <li>
+          <span class="name">Summer bank holiday</span>
+          <span class="when">Mon 30 Aug 2027</span>
+        </li>
+        <li>
+          <span class="name">Christmas Day (substitute)</span>
+          <span class="when">Mon 27 Dec 2027</span>
+          <span class="meta">Christmas Day is Saturday 25 December 2027.</span>
+        </li>
+        <li>
+          <span class="name">Boxing Day (substitute)</span>
+          <span class="when">Tue 28 Dec 2027</span>
+          <span class="meta">Boxing Day is Sunday 26 December 2027.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="panel-head">
+        <h2>Weekly hours</h2>
+      </div>
+      <p class="lead">Hours are left blank until the week is confirmed. Expected gross is hours × the £17.00 hourly rate. Totals so far: 45 hours, £765.00 expected gross, and 5 holiday days.</p>
+
+      <article class="week logged">
+        <div class="week-top">
+          <h3>w/c Mon 23 Nov 2026</h3>
+          <span class="badge">Logged</span>
+        </div>
+        <div class="days" aria-label="Hours each weekday">
+          <span><span class="d">Mon</span><span class="h">9.00</span></span>
+          <span><span class="d">Tue</span><span class="h">9.00</span></span>
+          <span><span class="d">Wed</span><span class="h">9.00</span></span>
+          <span><span class="d">Thu</span><span class="h">9.00</span></span>
+          <span><span class="d">Fri</span><span class="h">9.00</span></span>
+        </div>
+        <dl class="week-facts">
+          <div><dt>Total hours</dt><dd>45.00</dd></div>
+          <div><dt>Expected gross</dt><dd>£765.00</dd></div>
+          <div><dt>Holiday</dt><dd>0 days</dd></div>
+          <div><dt>Pay month</dt><dd>Dec 2026</dd></div>
+        </dl>
+        <p class="week-note">First week — full week confirmed by Rich.</p>
+      </article>
+
+      <article class="week current">
+        <div class="week-top">
+          <h3>w/c Mon 30 Nov 2026</h3>
+          <span class="badge">This week</span>
+        </div>
+        <dl class="week-facts">
+          <div class="span"><dt>Hours and pay</dt><dd class="pending">Not logged yet</dd></div>
+          <div class="span"><dt>Pay month</dt><dd>Dec 2026</dd></div>
+        </dl>
+      </article>
+
+      <article class="week">
+        <div class="week-top">
+          <h3>w/c Mon 7 Dec 2026</h3>
+        </div>
+        <dl class="week-facts">
+          <div class="span"><dt>Hours and pay</dt><dd class="pending">Not logged yet</dd></div>
+          <div class="span"><dt>Pay month</dt><dd>Dec 2026</dd></div>
+        </dl>
+      </article>
+
+      <article class="week">
+        <div class="week-top">
+          <h3>w/c Mon 14 Dec 2026</h3>
+        </div>
+        <dl class="week-facts">
+          <div class="span"><dt>Hours and pay</dt><dd class="pending">Not logged yet</dd></div>
+          <div class="span"><dt>Pay month</dt><dd>Dec 2026</dd></div>
+        </dl>
+      </article>
+
+      <article class="week leave">
+        <div class="week-top">
+          <h3>w/c Mon 21 Dec 2026</h3>
+          <span class="badge">Shutdown</span>
+        </div>
+        <dl class="week-facts">
+          <div class="span"><dt>Hours and pay</dt><dd class="pending">Not logged yet</dd></div>
+          <div><dt>Holiday</dt><dd>1 day</dd></div>
+          <div><dt>Pay month</dt><dd>Jan 2027</dd></div>
+        </dl>
+        <p class="week-note">Forced Christmas shutdown — works Wednesday 23 December, then off; Thursday 24 December annual leave; Friday 25 December Christmas Day (bank holiday). Back to work Tuesday 5 January 2027.</p>
+      </article>
+
+      <article class="week leave">
+        <div class="week-top">
+          <h3>w/c Mon 28 Dec 2026</h3>
+          <span class="badge">Shutdown</span>
+        </div>
+        <dl class="week-facts">
+          <div class="span"><dt>Hours and pay</dt><dd class="pending">Not logged yet</dd></div>
+          <div><dt>Holiday</dt><dd>3 days</dd></div>
+          <div><dt>Pay month</dt><dd>Jan 2027</dd></div>
+        </dl>
+        <p class="week-note">Forced Christmas shutdown — off all week (Monday 28 December Boxing Day substitute, 29–31 December annual leave, Friday 1 January New Year’s Day). Back to work Tuesday 5 January 2027.</p>
+      </article>
+
+      <article class="week leave">
+        <div class="week-top">
+          <h3>w/c Mon 4 Jan 2027</h3>
+          <span class="badge">Shutdown</span>
+        </div>
+        <dl class="week-facts">
+          <div class="span"><dt>Hours and pay</dt><dd class="pending">Not logged yet</dd></div>
+          <div><dt>Holiday</dt><dd>1 day</dd></div>
+          <div><dt>Pay month</dt><dd>Jan 2027</dd></div>
+        </dl>
+        <p class="week-note">Christmas shutdown — Monday 4 January annual leave. Back to work Tuesday 5 January 2027.</p>
+      </article>
+
+      <article class="week">
+        <div class="week-top">
+          <h3>w/c Mon 11 Jan 2027</h3>
+        </div>
+        <dl class="week-facts">
+          <div class="span"><dt>Hours and pay</dt><dd class="pending">Not logged yet</dd></div>
+          <div class="span"><dt>Pay month</dt><dd>Jan 2027</dd></div>
+        </dl>
+      </article>
+
+      <article class="week">
+        <div class="week-top">
+          <h3>w/c Mon 18 Jan 2027</h3>
+        </div>
+        <dl class="week-facts">
+          <div class="span"><dt>Hours and pay</dt><dd class="pending">Not logged yet</dd></div>
+          <div class="span"><dt>Pay month</dt><dd>Feb 2027</dd></div>
+        </dl>
+      </article>
+
+      <article class="week">
+        <div class="week-top">
+          <h3>w/c Mon 25 Jan 2027</h3>
+        </div>
+        <dl class="week-facts">
+          <div class="span"><dt>Hours and pay</dt><dd class="pending">Not logged yet</dd></div>
+          <div class="span"><dt>Pay month</dt><dd>Feb 2027</dd></div>
+        </dl>
+      </article>
+
+      <article class="week">
+        <div class="week-top">
+          <h3>w/c Mon 1 Feb 2027</h3>
+        </div>
+        <dl class="week-facts">
+          <div class="span"><dt>Hours and pay</dt><dd class="pending">Not logged yet</dd></div>
+          <div class="span"><dt>Pay month</dt><dd>Feb 2027</dd></div>
+        </dl>
+      </article>
+
+      <article class="week">
+        <div class="week-top">
+          <h3>w/c Mon 8 Feb 2027</h3>
+        </div>
+        <dl class="week-facts">
+          <div class="span"><dt>Hours and pay</dt><dd class="pending">Not logged yet</dd></div>
+          <div class="span"><dt>Pay month</dt><dd>Feb 2027</dd></div>
+        </dl>
+      </article>
+
+      <article class="week">
+        <div class="week-top">
+          <h3>w/c Mon 15 Feb 2027</h3>
+        </div>
+        <dl class="week-facts">
+          <div class="span"><dt>Hours and pay</dt><dd class="pending">Not logged yet</dd></div>
+          <div class="span"><dt>Pay month</dt><dd>Feb 2027</dd></div>
+        </dl>
+      </article>
+
+      <article class="week">
+        <div class="week-top">
+          <h3>w/c Mon 22 Feb 2027</h3>
+        </div>
+        <dl class="week-facts">
+          <div class="span"><dt>Hours and pay</dt><dd class="pending">Not logged yet</dd></div>
+          <div class="span"><dt>Pay month</dt><dd>Mar 2027</dd></div>
+        </dl>
+      </article>
+
+      <article class="week">
+        <div class="week-top">
+          <h3>w/c Mon 1 Mar 2027</h3>
+        </div>
+        <dl class="week-facts">
+          <div class="span"><dt>Hours and pay</dt><dd class="pending">Not logged yet</dd></div>
+          <div class="span"><dt>Pay month</dt><dd>Mar 2027</dd></div>
+        </dl>
+      </article>
+
+      <article class="week">
+        <div class="week-top">
+          <h3>w/c Mon 8 Mar 2027</h3>
+        </div>
+        <dl class="week-facts">
+          <div class="span"><dt>Hours and pay</dt><dd class="pending">Not logged yet</dd></div>
+          <div class="span"><dt>Pay month</dt><dd>Mar 2027</dd></div>
+        </dl>
+      </article>
+
+      <article class="week">
+        <div class="week-top">
+          <h3>w/c Mon 15 Mar 2027</h3>
+        </div>
+        <dl class="week-facts">
+          <div class="span"><dt>Hours and pay</dt><dd class="pending">Not logged yet</dd></div>
+          <div class="span"><dt>Pay month</dt><dd>Mar 2027</dd></div>
+        </dl>
+      </article>
+
+      <article class="week">
+        <div class="week-top">
+          <h3>w/c Mon 22 Mar 2027</h3>
+        </div>
+        <dl class="week-facts">
+          <div class="span"><dt>Hours and pay</dt><dd class="pending">Not logged yet</dd></div>
+          <div class="span"><dt>Pay month</dt><dd>Apr 2027</dd></div>
+        </dl>
+      </article>
+
+      <article class="week">
+        <div class="week-top">
+          <h3>w/c Mon 29 Mar 2027</h3>
+        </div>
+        <dl class="week-facts">
+          <div class="span"><dt>Hours and pay</dt><dd class="pending">Not logged yet</dd></div>
+          <div class="span"><dt>Pay month</dt><dd>Apr 2027</dd></div>
+        </dl>
+      </article>
+
+      <article class="week">
+        <div class="week-top">
+          <h3>w/c Mon 5 Apr 2027</h3>
+        </div>
+        <dl class="week-facts">
+          <div class="span"><dt>Hours and pay</dt><dd class="pending">Not logged yet</dd></div>
+          <div class="span"><dt>Pay month</dt><dd>Apr 2027</dd></div>
+        </dl>
+      </article>
+
+      <article class="week">
+        <div class="week-top">
+          <h3>w/c Mon 12 Apr 2027</h3>
+        </div>
+        <dl class="week-facts">
+          <div class="span"><dt>Hours and pay</dt><dd class="pending">Not logged yet</dd></div>
+          <div class="span"><dt>Pay month</dt><dd>Apr 2027</dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Payslips</h2>
+      </div>
+      <p class="note">No payslips have been entered yet. First pay is expected in December 2026; the pay day is still to confirm. The figures below are expected gross only, from weeks in the period × 45 paid hours × £17.00. The 4-4-5 week pattern is still to confirm. Actual pay, tax and deductions will be added when each payslip arrives.</p>
+
+      <div class="pay-card">
+        <h3>December 2026</h3>
+        <dl class="facts">
+          <div><dt>Weeks in period</dt><dd>4</dd></div>
+          <div><dt>Expected gross</dt><dd>£3,060.00</dd></div>
+          <div class="span"><dt>Payslip</dt><dd class="pending">Not received yet</dd></div>
+        </dl>
+      </div>
+      <div class="pay-card">
+        <h3>January 2027</h3>
+        <dl class="facts">
+          <div><dt>Weeks in period</dt><dd>4</dd></div>
+          <div><dt>Expected gross</dt><dd>£3,060.00</dd></div>
+          <div class="span"><dt>Payslip</dt><dd class="pending">Not received yet</dd></div>
+        </dl>
+      </div>
+      <div class="pay-card">
+        <h3>February 2027</h3>
+        <dl class="facts">
+          <div><dt>Weeks in period</dt><dd>5</dd></div>
+          <div><dt>Expected gross</dt><dd>£3,825.00</dd></div>
+          <div class="span"><dt>Payslip</dt><dd class="pending">Not received yet</dd></div>
+        </dl>
+      </div>
+      <div class="pay-card">
+        <h3>March 2027</h3>
+        <dl class="facts">
+          <div><dt>Weeks in period</dt><dd>4</dd></div>
+          <div><dt>Expected gross</dt><dd>£3,060.00</dd></div>
+          <div class="span"><dt>Payslip</dt><dd class="pending">Not received yet</dd></div>
+        </dl>
+      </div>
+      <div class="pay-card">
+        <h3>April 2027</h3>
+        <dl class="facts">
+          <div><dt>Weeks in period</dt><dd>4</dd></div>
+          <div><dt>Expected gross</dt><dd>£3,060.00</dd></div>
+          <div class="span"><dt>Payslip</dt><dd class="pending">Not received yet</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <footer>
+      <p>Last updated 1 December 2026</p>
+      <div class="share-bar">
+        <div class="share-actions">
+          <button type="button" class="share-btn" data-share>Share this page</button>
+          <a class="open-browser" href="https://kk544nmsbt-sudo.github.io/work-hours/" target="_blank" rel="noopener">Open in browser</a>
+        </div>
+        <p class="share-url">https://kk544nmsbt-sudo.github.io/work-hours/</p>
+        <p class="share-status" data-share-status aria-live="polite"></p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+  var SITE_VERSION = "2026-12-01-1";
+  var PAGE_URL = "https://kk544nmsbt-sudo.github.io/work-hours/";
+
+  (function () {
+    function checkSiteVersion() {
+      if (window.__vb) return;
+      window.__vb = true;
+      fetch("version.json?t=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+        .then(function (d) {
+          var v = d && d.version ? String(d.version) : "";
+          if (!v || v === SITE_VERSION) return;
+          var key = "site-reload-" + v;
+          try { if (sessionStorage.getItem(key)) return; } catch (e) {}
+          var p = new URLSearchParams(location.search);
+          if (p.get("v") === v) return;
+          try { sessionStorage.setItem(key, "1"); } catch (e) {}
+          p.set("v", v);
+          location.replace(location.pathname + "?" + p.toString() + location.hash);
+        })
+        .catch(function () {})
+        .then(function () { window.__vb = false; });
+    }
+    checkSiteVersion();
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") checkSiteVersion();
+    });
+    window.addEventListener("pageshow", checkSiteVersion);
+
+    function showCopied(el) {
+      if (!el) return;
+      el.textContent = "Link copied";
+      setTimeout(function () { el.textContent = ""; }, 2000);
+    }
+    function copyPageUrl(status) {
+      var ok = function () { showCopied(status); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(PAGE_URL).then(ok).catch(function () {
+          try {
+            var t = document.createElement("textarea");
+            t.value = PAGE_URL; t.setAttribute("readonly", "");
+            t.style.position = "fixed"; t.style.left = "-9999px";
+            document.body.appendChild(t); t.select();
+            document.execCommand("copy"); document.body.removeChild(t);
+            ok();
+          } catch (e) {}
+        });
+      } else {
+        try {
+          var t = document.createElement("textarea");
+          t.value = PAGE_URL; t.setAttribute("readonly", "");
+          t.style.position = "fixed"; t.style.left = "-9999px";
+          document.body.appendChild(t); t.select();
+          document.execCommand("copy"); document.body.removeChild(t);
+          ok();
+        } catch (e) {}
+      }
+    }
+    document.querySelectorAll("[data-share]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var status = btn.closest(".share-bar") && btn.closest(".share-bar").querySelector("[data-share-status]");
+        if (navigator.share) {
+          navigator.share({ title: document.title, url: PAGE_URL }).catch(function (err) {
+            if (err && err.name === "AbortError") return;
+            copyPageUrl(status);
+          });
+        } else {
+          copyPageUrl(status);
+        }
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
